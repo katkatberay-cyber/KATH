@@ -14,32 +14,44 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+// ========================================
+// FIREBASE CONFIGURATION — KATH-2
+// ========================================
+
 const firebaseConfig = {
-  apiKey: "AIzaSyApprB1GtqoP_tViBh_EtBwjJV_Yy6dIiE",
-  authDomain: "kath-4ccdf.firebaseapp.com",
-  projectId: "kath-4ccdf",
-  storageBucket: "kath-4ccdf.firebasestorage.app",
-  messagingSenderId: "1023508470946",
-  appId: "1:1023508470946:web:c6f21ff23586a631794bfb",
-  measurementId: "G-X122LJ6T4Y"
+  apiKey: "AIzaSyBLlIYTUUJH-1mSqOOaSZ_I6xNLG3Vy_7g",
+  authDomain: "kath-2.firebaseapp.com",
+  projectId: "kath-2",
+  storageBucket: "kath-2.firebasestorage.app",
+  messagingSenderId: "328065038791",
+  appId: "1:328065038791:web:a43c6c3f06647d1d3f41e2"
 };
 
-// REDIRECT DESTINATION AFTER SUCCESSFUL AUTHENTICATION
+// ========================================
+// REDIRECT DESTINATION
+// ========================================
+
 const REDIRECT_URL =
   "https://sites.google.com/view/katexannebdesamparado/home";
 
+// ========================================
 // INITIALIZE FIREBASE
+// ========================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// GOOGLE PROVIDER
+// GOOGLE AUTHENTICATION PROVIDER
 const googleProvider = new GoogleAuthProvider();
+
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
+// ========================================
 // HTML ELEMENTS
+// ========================================
+
 const authForm = document.getElementById("authForm");
 const signupTab = document.getElementById("signupTab");
 const loginTab = document.getElementById("loginTab");
@@ -57,48 +69,70 @@ const togglePassword = document.getElementById("togglePassword");
 let isSignup = true;
 let isRedirecting = false;
 
-// SET PERSISTENCE
+// ========================================
+// AUTHENTICATION PERSISTENCE
+// ========================================
+
 await setPersistence(auth, browserLocalPersistence);
 
-// SHOW MESSAGE
+// ========================================
+// MESSAGE HANDLER
+// ========================================
+
 function showMessage(text, type = "error") {
   message.textContent = text;
   message.className = `message ${type}`;
 }
 
-// CLEAR MESSAGE
 function clearMessage() {
   message.textContent = "";
   message.className = "message";
 }
 
-// BUTTON LOADING STATE
-function setLoading(loading, text = "") {
+// ========================================
+// LOADING STATE
+// ========================================
+
+function setLoading(loading) {
   submitBtn.disabled = loading;
   googleBtn.disabled = loading;
 
   if (loading) {
-    submitBtn.textContent = text || "PLEASE WAIT...";
+    submitBtn.textContent = "PLEASE WAIT...";
+    googleBtn.textContent = "PLEASE WAIT...";
   } else {
     submitBtn.textContent = isSignup
       ? "CREATE ACCOUNT"
       : "LOG IN";
+
+    googleBtn.innerHTML =
+      '<span class="google-icon">G</span> Continue with Google';
   }
 }
 
-// REDIRECT ONLY AFTER SUCCESSFUL AUTHENTICATION
+// ========================================
+// REDIRECT AFTER SUCCESSFUL AUTH
+// ========================================
+
 function redirectUser() {
   if (isRedirecting) return;
 
   isRedirecting = true;
-  showMessage("Authentication successful. Redirecting...", "success");
+
+  showMessage(
+    "Authentication successful. Redirecting...",
+    "success"
+  );
 
   setTimeout(() => {
     window.location.replace(REDIRECT_URL);
   }, 900);
 }
 
-// SWITCH BETWEEN SIGNUP AND LOGIN
+// ========================================
+// SIGNUP / LOGIN TABS
+// ========================================
+
 function setMode(signup) {
   isSignup = signup;
   clearMessage();
@@ -129,17 +163,25 @@ function setMode(signup) {
 signupTab.addEventListener("click", () => setMode(true));
 loginTab.addEventListener("click", () => setMode(false));
 
+// ========================================
 // SHOW / HIDE PASSWORD
-togglePassword.addEventListener("click", () => {
-  const showing = passwordInput.type === "text";
+// ========================================
 
-  passwordInput.type = showing ? "password" : "text";
-  togglePassword.textContent = showing ? "SHOW" : "HIDE";
+togglePassword.addEventListener("click", () => {
+  const isVisible = passwordInput.type === "text";
+
+  passwordInput.type = isVisible ? "password" : "text";
+  togglePassword.textContent = isVisible ? "SHOW" : "HIDE";
 });
 
+// ========================================
 // EMAIL SIGNUP AND LOGIN
+// ========================================
+
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (isRedirecting) return;
 
   clearMessage();
 
@@ -157,8 +199,8 @@ authForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (password.length < 6) {
-    showMessage("Your password must contain at least 6 characters.");
+  if (isSignup && password.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
     return;
   }
 
@@ -166,7 +208,7 @@ authForm.addEventListener("submit", async (event) => {
 
   try {
     if (isSignup) {
-      // CREATE NEW FIREBASE ACCOUNT
+      // CREATE ACCOUNT
       const userCredential =
         await createUserWithEmailAndPassword(
           auth,
@@ -174,44 +216,53 @@ authForm.addEventListener("submit", async (event) => {
           password
         );
 
-      // SAVE USER DISPLAY NAME
+      // SAVE DISPLAY NAME
       await updateProfile(userCredential.user, {
         displayName: fullName
       });
 
-      showMessage("Your account was created successfully!", "success");
+      showMessage(
+        "Your ENZO SCENTS account was created!",
+        "success"
+      );
 
     } else {
-      // LOGIN EXISTING USER
+      // LOGIN ACCOUNT
       await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      showMessage("Login successful!", "success");
+      showMessage(
+        "Welcome back to ENZO SCENTS!",
+        "success"
+      );
     }
 
-    // REDIRECT AFTER SUCCESS
+    // REDIRECT ONLY AFTER SUCCESS
     redirectUser();
 
   } catch (error) {
-    console.error("Authentication error:", error);
+    console.error("Email authentication error:", error);
 
     showMessage(getFriendlyError(error.code));
-
     setLoading(false);
   }
 });
 
-// GOOGLE SIGNUP / LOGIN
+// ========================================
+// GOOGLE SIGNUP AND LOGIN
+// ========================================
+
 googleBtn.addEventListener("click", async () => {
+  if (isRedirecting) return;
+
   clearMessage();
   setLoading(true);
 
   try {
-    // GOOGLE SIGN-IN ALSO CREATES AN ACCOUNT
-    // AUTOMATICALLY IF THE USER IS NEW.
+    // FIRST TRY GOOGLE POPUP
     const result = await signInWithPopup(
       auth,
       googleProvider
@@ -222,13 +273,12 @@ googleBtn.addEventListener("click", async () => {
     }
 
   } catch (error) {
-    console.error("Google sign-in error:", error);
+    console.error("Google authentication error:", error);
 
-    // FALL BACK TO REDIRECT IF POPUP IS BLOCKED
+    // FALL BACK TO REDIRECT WHEN POPUP IS BLOCKED
     if (
       error.code === "auth/popup-blocked" ||
-      error.code === "auth/popup-closed-by-user" ||
-      error.code === "auth/cancelled-popup-request"
+      error.code === "auth/operation-not-supported-in-this-environment"
     ) {
       try {
         await signInWithRedirect(auth, googleProvider);
@@ -245,11 +295,14 @@ googleBtn.addEventListener("click", async () => {
   }
 });
 
+// ========================================
 // COMPLETE GOOGLE REDIRECT SIGN-IN
+// ========================================
+
 try {
   const redirectResult = await getRedirectResult(auth);
 
-  if (redirectResult?.user) {
+  if (redirectResult && redirectResult.user) {
     redirectUser();
   }
 } catch (error) {
@@ -257,7 +310,10 @@ try {
   showMessage(getFriendlyError(error.code));
 }
 
-// FRIENDLY FIREBASE ERROR MESSAGES
+// ========================================
+// FIREBASE ERROR HANDLER
+// ========================================
+
 function getFriendlyError(code) {
   const errors = {
     "auth/email-already-in-use":
@@ -285,10 +341,10 @@ function getFriendlyError(code) {
       "Too many attempts. Please try again later.",
 
     "auth/popup-blocked":
-      "The Google sign-in popup was blocked by your browser.",
+      "The Google sign-in popup was blocked.",
 
     "auth/popup-closed-by-user":
-      "Google sign-in was closed before completion.",
+      "Google sign-in was cancelled.",
 
     "auth/unauthorized-domain":
       "This website domain is not authorized in Firebase.",
@@ -303,9 +359,11 @@ function getFriendlyError(code) {
       "An account already exists with this email using another sign-in method."
   };
 
-  return errors[code] ||
-    "Something went wrong. Please try again.";
+  return errors[code] || "Something went wrong. Please try again.";
 }
 
-// INITIAL FORM MODE
+// ========================================
+// INITIALIZE FORM
+// ========================================
+
 setMode(true);
