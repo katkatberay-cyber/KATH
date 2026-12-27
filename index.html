@@ -5,358 +5,359 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f2eee6">
+<title>ENZO SCENTS | Your Account</title>
 
-<title>ENZO SCENTS — Private Access</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream:#f2eee6;
-  --paper:#e7dfd1;
-  --brown:#34251e;
-  --orange:#b76b42;
-  --burgundy:#642d30;
-  --muted:#82776c;
-  --white:#fffdf8;
+  --cream: #f2eee6;
+  --paper: #e7dfd1;
+  --brown: #34251e;
+  --orange: #b76b42;
+  --burgundy: #642d30;
+  --muted: #82776c;
+  --white: #fffdf9;
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
-html { scroll-behavior:smooth; }
 
 body {
-  min-height:100vh;
-  background:var(--cream);
-  color:var(--brown);
-  font-family:'DM Sans',sans-serif;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
+.page {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(52,37,30,.09);
+  animation: appear .8s ease both;
 }
 
-header {
-  height:85px;
-  padding:0 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(52,37,30,.1);
-}
-
-.brand {
-  font:28px 'Playfair Display',serif;
-  letter-spacing:3px;
-}
-
-.brand span { color:var(--orange); }
-
-.back-link {
-  font-size:9px;
-  letter-spacing:2px;
-  transition:.3s;
-}
-
-.back-link:hover { color:var(--orange); }
-
-main {
-  min-height:calc(100vh - 85px);
-  display:grid;
-  grid-template-columns:1fr 1fr;
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .visual {
-  position:relative;
-  min-height:750px;
-  overflow:hidden;
+  position: relative;
+  min-height: 680px;
+  overflow: hidden;
   background:
-    linear-gradient(rgba(35,23,18,.18),rgba(35,23,18,.58)),
-    url("https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1200&q=90")
-    center/cover;
-  animation:imageIn 1.2s ease both;
+    linear-gradient(to top, rgba(30,20,15,.68), transparent 65%),
+    url("https://images.unsplash.com/photo-1594035910387-fea47794261f?q=85&w=1200")
+    center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 55px;
+  color: white;
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(45,30,20,.08);
+  pointer-events: none;
 }
 
 .visual-content {
-  position:absolute;
-  bottom:65px;
-  left:12%;
-  color:white;
-  max-width:400px;
-  animation:rise 1s ease both;
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
 }
 
-.visual-content small {
-  font-size:9px;
-  letter-spacing:4px;
-  color:#e3b18b;
+.visual small {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
 }
 
-.visual-content h1 {
-  font:clamp(55px,6vw,85px)/.98 'Playfair Display',serif;
-  font-weight:400;
-  margin:25px 0;
+.visual h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  font-weight: 400;
+  margin: 20px 0;
 }
 
-.visual-content h1 em { color:#e3b18b; }
-
-.visual-content p {
-  font-size:11px;
-  line-height:2;
-  color:#eee1d7;
+.visual p {
+  color: rgba(255,255,255,.8);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 330px;
 }
 
-.account-area {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:65px 9%;
+.form-side {
+  padding: 65px 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.account-box {
-  width:100%;
-  max-width:420px;
-  animation:rise 1s ease both;
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  letter-spacing: 3px;
+  text-align: center;
 }
 
-.eyebrow {
-  color:var(--orange);
-  font-size:9px;
-  letter-spacing:4px;
-  margin-bottom:20px;
+.brand span {
+  color: var(--orange);
 }
 
-.account-box h2 {
-  font:clamp(42px,5vw,57px)/1.1 'Playfair Display',serif;
-  font-weight:400;
+.tagline {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 8px;
+  text-transform: uppercase;
 }
 
-.account-box h2 em { color:var(--orange); }
+.form-heading {
+  margin: 55px 0 25px;
+}
 
-.description {
-  color:var(--muted);
-  font-size:11px;
-  line-height:2;
-  margin:18px 0 30px;
+.form-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.form-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-bottom:1px solid #d5cabb;
-  margin-bottom:28px;
+  display: flex;
+  border-bottom: 1px solid #e8e0d6;
+  margin-bottom: 25px;
 }
 
 .tab {
-  border:0;
-  background:transparent;
-  padding:15px;
-  color:var(--muted);
-  font-family:inherit;
-  font-size:10px;
-  letter-spacing:2px;
-  cursor:pointer;
-  position:relative;
+  width: 50%;
+  border: none;
+  background: transparent;
+  padding: 14px;
+  color: #9b9187;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: .25s;
 }
 
-.tab.active { color:var(--brown); }
-
-.tab.active::after {
-  content:"";
-  position:absolute;
-  height:2px;
-  background:var(--orange);
-  bottom:-1px;
-  left:0;
-  width:100%;
+.tab.active {
+  color: var(--brown);
+  border-color: var(--orange);
 }
 
-.form-group { margin-bottom:19px; }
-
-.form-group label {
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-bottom:10px;
+.field {
+  margin-bottom: 17px;
 }
 
-.form-group input {
-  width:100%;
-  height:51px;
-  padding:0 15px;
-  border:1px solid #d8cbbb;
-  background:var(--white);
-  outline:none;
-  font-family:inherit;
-  font-size:12px;
-  color:var(--brown);
-  transition:.3s;
+.field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+  color: var(--muted);
 }
 
-.form-group input:focus {
-  border-color:var(--orange);
-  box-shadow:0 0 0 3px rgba(183,107,66,.08);
+.field input {
+  width: 100%;
+  padding: 15px 14px;
+  background: #faf8f4;
+  border: 1px solid #e6ded3;
+  outline: none;
+  color: var(--brown);
+  font-family: inherit;
+  font-size: 13px;
+  transition: .25s;
 }
 
-.password-wrap { position:relative; }
+.field input:focus {
+  border-color: var(--orange);
+  background: white;
+}
 
-.password-wrap input { padding-right:75px; }
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
 
 .toggle-password {
-  position:absolute;
-  right:14px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:var(--orange);
-  font-size:9px;
-  cursor:pointer;
-  letter-spacing:1px;
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 10px;
+  cursor: pointer;
 }
 
 .submit-btn {
-  width:100%;
-  height:55px;
-  border:0;
-  background:var(--burgundy);
-  color:white;
-  font-family:inherit;
-  font-size:10px;
-  letter-spacing:3px;
-  cursor:pointer;
-  margin-top:7px;
-  transition:.3s;
+  width: 100%;
+  padding: 16px;
+  background: var(--brown);
+  color: white;
+  border: 1px solid var(--brown);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+  margin-top: 8px;
 }
 
 .submit-btn:hover {
-  background:var(--orange);
-  transform:translateY(-3px);
+  background: var(--orange);
+  border-color: var(--orange);
 }
 
-.submit-btn:disabled,
-.google-btn:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-  transform:none;
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 .divider {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin:24px 0;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 23px 0;
+  color: #a69b90;
+  font-size: 10px;
 }
 
 .divider::before,
 .divider::after {
-  content:"";
-  flex:1;
-  height:1px;
-  background:#d8cbbb;
+  content: "";
+  height: 1px;
+  background: #e8e0d6;
+  flex: 1;
 }
 
 .google-btn {
-  width:100%;
-  height:54px;
-  background:var(--white);
-  border:1px solid #cfc0ae;
-  color:var(--brown);
-  font-family:inherit;
-  font-size:10px;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
+  width: 100%;
+  background: transparent;
+  border: 1px solid #ded5ca;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--brown);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .25s;
 }
 
 .google-btn:hover {
-  background:var(--paper);
-  border-color:var(--orange);
+  background: #f8f5ef;
+  border-color: var(--orange);
+}
+
+.google-btn:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 .google-icon {
-  font-weight:600;
-  color:#4285f4;
-  margin-right:12px;
-  font-size:16px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #4285F4;
 }
 
 .message {
-  min-height:22px;
-  margin-top:17px;
-  font-size:11px;
-  line-height:1.6;
-  text-align:center;
+  display: none;
+  padding: 12px;
+  margin-top: 17px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
 }
 
-.message.error { color:#a12e2e; }
-.message.success { color:#426c48; }
-
-.terms {
-  font-size:9px;
-  line-height:1.8;
-  color:var(--muted);
-  text-align:center;
-  margin-top:25px;
+.message.error {
+  display: block;
+  color: #8b3030;
+  background: #f8e9e6;
 }
 
-.terms a { color:var(--orange); }
-
-footer {
-  padding:25px 8%;
-  background:var(--brown);
-  color:var(--cream);
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+.message.success {
+  display: block;
+  color: #356346;
+  background: #eaf3eb;
 }
 
-footer p {
-  font-size:9px;
-  letter-spacing:2px;
-  color:#c5b6a7;
+.footer-note {
+  text-align: center;
+  color: #a49a8e;
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 28px;
 }
 
-@keyframes rise {
-  from { opacity:0; transform:translateY(30px); }
-  to { opacity:1; transform:translateY(0); }
+@media(max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .visual {
+    min-height: 260px;
+    padding: 30px;
+  }
+
+  .visual h2 {
+    font-size: 38px;
+    margin: 12px 0;
+  }
+
+  .visual p {
+    font-size: 11px;
+  }
+
+  .form-side {
+    padding: 40px 28px;
+  }
+
+  .form-heading {
+    margin-top: 35px;
+  }
 }
 
-@keyframes imageIn {
-  from { opacity:0; transform:scale(1.04); }
-  to { opacity:1; transform:scale(1); }
-}
-
-@media(max-width:850px) {
-  main { grid-template-columns:1fr; }
-  .visual { min-height:330px; }
-  .visual-content { bottom:35px; left:8%; }
-  .visual-content h1 { font-size:52px; margin:15px 0; }
-  .account-area { padding:65px 8%; }
-}
-
-@media(max-width:480px) {
-  header { padding:0 6%; height:72px; }
-  .brand { font-size:23px; }
-  .visual { min-height:280px; }
-  .visual-content h1 { font-size:45px; }
-  .account-area { padding:55px 7%; }
-  footer { flex-direction:column; text-align:center; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
+@media(max-width: 380px) {
+  .form-side {
+    padding: 35px 20px;
   }
 }
 </style>
@@ -364,124 +365,100 @@ footer p {
 
 <body>
 
-<header>
-  <a href="#" class="brand">ENZO<span>.</span></a>
-  <a href="#" class="back-link">ENZO SCENTS ↗</a>
-</header>
-
-<main>
+<main class="page">
 
   <section class="visual">
     <div class="visual-content">
-      <small>ENZO SCENTS — PRIVATE ACCESS</small>
-      <h1>YOUR<br>OWN <em>SIGNATURE.</em></h1>
+      <small>ENZO SCENTS — Beyond The Scent</small>
+      <h2>The Art of Being Remembered.</h2>
       <p>
-        A fragrance is more than a scent.
-        It is a memory, an identity, and
-        an expression of who you are.
+        A fragrance is more than a scent. It is a signature,
+        a feeling, and a memory that stays long after you leave.
       </p>
     </div>
   </section>
 
-  <section class="account-area">
-    <div class="account-box">
+  <section class="form-side">
 
-      <div class="eyebrow">WELCOME TO ENZO SCENTS</div>
+    <div class="brand">ENZO <span>SCENTS</span></div>
+    <div class="tagline">Beyond The Scent</div>
 
-      <h2 id="formTitle">
-        Create your<br><em>identity.</em>
-      </h2>
-
-      <p class="description" id="formDescription">
-        Become part of a world where fragrance
-        meets individuality.
+    <div class="form-heading">
+      <h1 id="formTitle">Create your account.</h1>
+      <p id="formDescription">
+        Join ENZO SCENTS and discover a world of unforgettable fragrance.
       </p>
+    </div>
 
-      <div class="tabs">
-        <button class="tab active" id="signupTab" type="button">
-          SIGN UP
-        </button>
+    <div class="tabs">
+      <button class="tab active" id="signupTab" type="button">SIGN UP</button>
+      <button class="tab" id="loginTab" type="button">LOG IN</button>
+    </div>
 
-        <button class="tab" id="loginTab" type="button">
-          LOG IN
-        </button>
+    <form id="authForm">
+
+      <div class="field" id="nameGroup">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        >
       </div>
 
-      <form id="authForm">
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
 
-        <div class="form-group" id="nameGroup">
-          <label for="name">FULL NAME</label>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
           <input
-            type="text"
-            id="name"
-            placeholder="Enter your full name"
-            autocomplete="name"
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="email">EMAIL ADDRESS</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            autocomplete="email"
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="new-password"
+            minlength="6"
             required
           >
+          <button class="toggle-password" id="togglePassword" type="button">
+            SHOW
+          </button>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="password">PASSWORD</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="password"
-              placeholder="Enter your password"
-              autocomplete="new-password"
-              minlength="6"
-              required
-            >
-            <button
-              type="button"
-              class="toggle-password"
-              id="togglePassword"
-            >SHOW</button>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-          CREATE ACCOUNT →
-        </button>
-
-      </form>
-
-      <div class="divider">OR CONTINUE WITH</div>
-
-      <button class="google-btn" id="googleBtn" type="button">
-        <span class="google-icon">G</span>
-        CONTINUE WITH GOOGLE
+      <button class="submit-btn" id="submitBtn" type="submit">
+        CREATE ACCOUNT
       </button>
 
-      <div class="message" id="message" role="status" aria-live="polite"></div>
+    </form>
 
-      <p class="terms">
-        By continuing, you agree to our
-        <a href="#">Terms of Service</a> and
-        <a href="#">Privacy Policy</a>.
-      </p>
+    <div class="divider">OR CONTINUE WITH</div>
 
-    </div>
+    <button class="google-btn" id="googleBtn" type="button">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </button>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <p class="footer-note">
+      By continuing, you agree to ENZO SCENTS' terms and conditions.
+      <br>
+      © 2026 ENZO SCENTS. All rights reserved.
+    </p>
+
   </section>
-
 </main>
 
-<footer>
-  <a href="#" class="brand">ENZO<span>.</span></a>
-  <p>THE ART OF BEING REMEMBERED.</p>
-  <p>© 2026 ENZO SCENTS.</p>
-</footer>
-
 <script type="module" src="./script.js"></script>
-
 </body>
 </html>
