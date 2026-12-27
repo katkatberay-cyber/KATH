@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f2eee6">
-<title>ENZO SCENTS | Your Account</title>
+<title>ENZO SCENTS | Beyond The Scent</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ body {
   max-width: 1100px;
   min-height: 680px;
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
+  grid-template-columns: 1fr .9fr;
   background: var(--white);
   overflow: hidden;
   box-shadow: 0 25px 80px rgba(52,37,30,.09);
@@ -52,8 +52,14 @@ body {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .visual {
@@ -61,7 +67,7 @@ body {
   min-height: 680px;
   overflow: hidden;
   background:
-    linear-gradient(to top, rgba(30,20,15,.68), transparent 65%),
+    linear-gradient(to top, rgba(30,20,15,.75), transparent 70%),
     url("https://images.unsplash.com/photo-1594035910387-fea47794261f?q=85&w=1200")
     center/cover no-repeat;
   display: flex;
@@ -70,18 +76,21 @@ body {
   color: white;
 }
 
-.visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(45,30,20,.08);
-  pointer-events: none;
-}
-
 .visual-content {
   position: relative;
   z-index: 1;
-  max-width: 420px;
+  animation: slideUp 1s .2s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .visual small {
@@ -99,7 +108,7 @@ body {
 }
 
 .visual p {
-  color: rgba(255,255,255,.8);
+  color: rgba(255,255,255,.82);
   font-size: 13px;
   line-height: 1.8;
   max-width: 330px;
@@ -370,7 +379,9 @@ body {
   <section class="visual">
     <div class="visual-content">
       <small>ENZO SCENTS — Beyond The Scent</small>
+
       <h2>The Art of Being Remembered.</h2>
+
       <p>
         A fragrance is more than a scent. It is a signature,
         a feeling, and a memory that stays long after you leave.
@@ -385,20 +396,27 @@ body {
 
     <div class="form-heading">
       <h1 id="formTitle">Create your account.</h1>
+
       <p id="formDescription">
         Join ENZO SCENTS and discover a world of unforgettable fragrance.
       </p>
     </div>
 
     <div class="tabs">
-      <button class="tab active" id="signupTab" type="button">SIGN UP</button>
-      <button class="tab" id="loginTab" type="button">LOG IN</button>
+      <button class="tab active" id="signupTab" type="button">
+        SIGN UP
+      </button>
+
+      <button class="tab" id="loginTab" type="button">
+        LOG IN
+      </button>
     </div>
 
     <form id="authForm">
 
       <div class="field" id="nameGroup">
         <label for="name">Full Name</label>
+
         <input
           type="text"
           id="name"
@@ -409,6 +427,7 @@ body {
 
       <div class="field">
         <label for="email">Email Address</label>
+
         <input
           type="email"
           id="email"
@@ -420,6 +439,7 @@ body {
 
       <div class="field">
         <label for="password">Password</label>
+
         <div class="password-wrap">
           <input
             type="password"
@@ -429,7 +449,12 @@ body {
             minlength="6"
             required
           >
-          <button class="toggle-password" id="togglePassword" type="button">
+
+          <button
+            class="toggle-password"
+            id="togglePassword"
+            type="button"
+          >
             SHOW
           </button>
         </div>
@@ -448,7 +473,12 @@ body {
       Continue with Google
     </button>
 
-    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div
+      class="message"
+      id="message"
+      role="status"
+      aria-live="polite"
+    ></div>
 
     <p class="footer-note">
       By continuing, you agree to ENZO SCENTS' terms and conditions.
@@ -457,8 +487,10 @@ body {
     </p>
 
   </section>
+
 </main>
 
 <script type="module" src="./script.js"></script>
+
 </body>
 </html>
